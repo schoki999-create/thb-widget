@@ -54,6 +54,7 @@ class ConvertActivity : Activity() {
 
         swap.setOnClickListener { toggle() }
         findViewById<Button>(R.id.cancel).setOnClickListener { finish() }
+        findViewById<TextView>(R.id.units_link).setOnClickListener { openUnits() }
 
         updateResult()
 
@@ -64,6 +65,21 @@ class ConvertActivity : Activity() {
                 RateWidget.renderAll(applicationContext)
             }
         }.start()
+    }
+
+    /** Öffnet die Hintergrundseite mit dem aktuellen Betrag in Baht. */
+    private fun openUnits() {
+        val amount = RateStore.parseAmount(input.text.toString()) ?: 0.0
+        val rate = RateStore.rate(this)
+        val thb = when {
+            thbToEur -> amount              // Eingabe ist schon in Baht
+            rate != null -> amount * rate   // Euro → Baht
+            else -> 0.0
+        }
+        startActivity(
+            android.content.Intent(this, UnitsActivity::class.java)
+                .putExtra(UnitsActivity.EXTRA_THB, thb)
+        )
     }
 
     /** Richtung umdrehen; das bisherige Ergebnis wird zur neuen Eingabe. */

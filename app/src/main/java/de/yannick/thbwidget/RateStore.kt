@@ -17,6 +17,7 @@ object RateStore {
     private const val KEY_FETCHED_AT = "fetched_at"
     private const val KEY_AMOUNT = "amount_eur" // Eingabebetrag in der jeweiligen Eingabewährung
     private const val KEY_DIR = "thb_to_eur"
+    private const val KEY_LOCATION = "location"
 
     private val ENDPOINTS = listOf(
         "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=THB",
@@ -37,6 +38,13 @@ object RateStore {
 
     fun setAmount(ctx: Context, value: Double) {
         prefs(ctx).edit().putString(KEY_AMOUNT, value.toString()).apply()
+    }
+
+    /** Zuletzt gewählter Ort auf der Massagen-/Kokosnuss-Seite. */
+    fun locationIndex(ctx: Context): Int = prefs(ctx).getInt(KEY_LOCATION, 0)
+
+    fun setLocationIndex(ctx: Context, index: Int) {
+        prefs(ctx).edit().putInt(KEY_LOCATION, index).apply()
     }
 
     /** false = EUR eingeben → THB, true = THB eingeben → EUR */
